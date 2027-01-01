@@ -1,1004 +1,353 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sujan Khadka | Portfolio</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        :root {
-            --ash-100: #f5f5f5;
-            --ash-200: #e8e8e8;
-            --ash-300: #d6d6d6;
-            --ash-400: #a8a8a8;
-            --ash-500: #8c8c8c;
-            --ash-600: #6e6e6e;
-            --ash-700: #4a4a4a;
-            --ash-800: #333333;
-            --ash-900: #1a1a1a;
-            --accent: #3aafa9;
-            --accent-dark: #2b7d78;
-            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        
-        body {
-            background: linear-gradient(135deg, var(--ash-900), var(--ash-800));
-            color: var(--ash-100);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-        
-        /* Header & Navigation */
-        header {
-            background: rgba(30, 30, 30, 0.9);
-            backdrop-filter: blur(10px);
-            position: fixed;
-            width: 100%;
-            top: 0;
-            z-index: 1000;
-            padding: 1rem 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.3);
-            border-bottom: 1px solid var(--ash-700);
-            transition: var(--transition);
-        }
-        
-        .logo {
-            font-size: 1.8rem;
-            font-weight: 700;
-            color: var(--accent);
-            letter-spacing: 1px;
-            text-transform: uppercase;
-        }
-        
-        nav ul {
-            display: flex;
-            list-style: none;
-            gap: 2rem;
-        }
-        
-        nav a {
-            color: var(--ash-200);
-            text-decoration: none;
-            font-weight: 500;
-            font-size: 1.1rem;
-            transition: var(--transition);
-            padding: 0.5rem 1rem;
-            border-radius: 4px;
-            position: relative;
-        }
-        
-        nav a:hover {
-            color: var(--accent);
-        }
-        
-        nav a::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: var(--accent);
-            transition: var(--transition);
-        }
-        
-        nav a:hover::after {
-            width: 100%;
-        }
-        
-        /* Sections */
-        section {
-            padding: 6rem 10%;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.8s ease, transform 0.8s ease;
-        }
-        
-        section.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        
-        .section-title {
-            font-size: 2.5rem;
-            margin-bottom: 3rem;
-            color: var(--accent);
-            text-align: center;
-            position: relative;
-        }
-        
-        .section-title::after {
-            content: '';
-            position: absolute;
-            bottom: -10px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 80px;
-            height: 3px;
-            background: var(--accent);
-            transition: width 0.5s ease;
-        }
-        
-        .section-title:hover::after {
-            width: 120px;
-        }
-        
-        /* Hero Section */
-        .hero {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 3rem;
-            padding-top: 8rem;
-            background: linear-gradient(rgba(20, 20, 20, 0.9), rgba(20, 20, 20, 0.9));
-            position: relative;
-        }
-        
-        .hero-text {
-            flex: 1;
-        }
-        
-        .hero-text h1 {
-            font-size: 3.5rem;
-            margin-bottom: 1rem;
-            color: var(--ash-100);
-            animation: fadeIn 1s ease-out;
-        }
-        
-        .name-container {
-            position: relative;
-            height: 80px;
-            overflow: hidden;
-            margin-bottom: 1rem;
-        }
-        
-        .name-text {
-            font-size: 2.5rem;
-            color: var(--accent);
-            position: absolute;
-            top: 0;
-            left: 0;
-            opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 0.8s ease, transform 0.8s ease;
-        }
-        
-        .name-text.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        
-        .hero-text p {
-            font-size: 1.3rem;
-            margin-bottom: 2rem;
-            color: var(--ash-300);
-            animation: fadeIn 1.5s ease-out;
-        }
-        
-        .social-icons {
-            display: flex;
-            gap: 1.5rem;
-            margin-bottom: 2rem;
-            align-items: center;
-            flex-wrap: wrap;
-        }
-        
-        .social-icons a {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 50px;
-            height: 50px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 50%;
-            color: var(--ash-100);
-            font-size: 1.5rem;
-            transition: var(--transition);
-            text-decoration: none;
-            border: 1px solid var(--ash-700);
-            animation: fadeIn 2s ease-out;
-        }
-        
-        .social-icons a:hover {
-            background: var(--accent);
-            transform: translateY(-5px);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-        }
-        
-        .download-btn {
-            display: inline-flex;
-            align-items: center;
-            padding: 0.8rem 1.8rem;
-            background: var(--accent);
-            color: white;
-            border: none;
-            border-radius: 30px;
-            font-weight: 600;
-            font-size: 1rem;
-            cursor: pointer;
-            transition: var(--transition);
-            text-decoration: none;
-            animation: fadeIn 2s ease-out;
-        }
-        
-        .download-btn:hover {
-            background: var(--accent-dark);
-            transform: translateY(-3px);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-        }
-        
-        .hero-image {
-            flex: 1;
-            display: flex;
-            justify-content: center;
-            animation: float 6s ease-in-out infinite;
-        }
-        
-        .hero-image img {
-            width: 350px;
-            height: 350px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 5px solid var(--ash-700);
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
-            animation: scaleIn 1.2s ease-out;
-        }
-        
-        /* About Section */
-        .about {
-            background: var(--ash-800);
-        }
-        
-        .about p {
-            font-size: 1.2rem;
-            margin-bottom: 1.5rem;
-            color: var(--ash-200);
-            max-width: 900px;
-            margin: 0 auto 1.5rem;
-            text-align: justify;
-            line-height: 1.8;
-        }
-        
-        /* Academics Section */
-        .academics {
-            background: var(--ash-900);
-        }
-        
-        .academics-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-        }
-        
-        .academics-item {
-            background: rgba(40, 40, 40, 0.7);
-            padding: 2rem;
-            border-radius: 10px;
-            border: 1px solid var(--ash-700);
-            transition: var(--transition);
-            transform: translateX(-50px);
-            opacity: 0;
-        }
-        
-        .academics-item.active {
-            transform: translateX(0);
-            opacity: 1;
-        }
-        
-        .academics-item:hover {
-            transform: translateY(-10px);
-            border-color: var(--accent);
-        }
-        
-        .academics-item h3 {
-            color: var(--accent);
-            margin-bottom: 1rem;
-        }
-        
-        .academics-item p {
-            color: var(--ash-300);
-            line-height: 1.6;
-        }
-        
-        /* Projects Section */
-        .work {
-            background: var(--ash-800);
-        }
-        
-        .work-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 2rem;
-        }
-        
-        .work-item {
-            background: rgba(40, 40, 40, 0.7);
-            border-radius: 10px;
-            overflow: hidden;
-            border: 1px solid var(--ash-700);
-            transition: var(--transition);
-            transform: scale(0.9);
-            opacity: 0;
-        }
-        
-        .work-item.active {
-            transform: scale(1);
-            opacity: 1;
-        }
-        
-        .work-item:hover {
-            transform: translateY(-10px);
-            border-color: var(--accent);
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
-        }
-        
-        .work-item img {
-            width: 100%;
-            height: 200px;
-            object-fit: cover;
-            border-bottom: 1px solid var(--ash-700);
-            transition: transform 0.5s ease;
-        }
-        
-        .work-item:hover img {
-            transform: scale(1.05);
-        }
-        
-        .work-item-content {
-            padding: 1.5rem;
-        }
-        
-        .work-item h3 {
-            color: var(--accent);
-            margin-bottom: 1rem;
-            font-size: 1.3rem;
-        }
-        
-        .work-item p {
-            color: var(--ash-300);
-            margin-bottom: 1rem;
-            font-size: 1rem;
-        }
-        
-        .work-item a {
-            color: var(--accent);
-            text-decoration: none;
-            font-weight: 600;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-        
-        .work-item a:hover {
-            text-decoration: underline;
-        }
-        
-        /* Certificates Section */
-        .certificates {
-            background: var(--ash-900);
-        }
-        
-        .certificates-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-        }
-        
-        .certificate-item {
-            background: rgba(40, 40, 40, 0.7);
-            border-radius: 10px;
-            overflow: hidden;
-            border: 1px solid var(--ash-700);
-            transition: var(--transition);
-            transform: rotateY(90deg);
-            opacity: 0;
-        }
-        
-        .certificate-item.active {
-            transform: rotateY(0);
-            opacity: 1;
-        }
-        
-        .certificate-item:hover {
-            transform: translateY(-10px);
-            border-color: var(--accent);
-        }
-        
-        .certificate-item img {
-            width: 100%;
-            height: 200px;
-            object-fit: cover;
-            transition: transform 0.5s ease;
-        }
-        
-        .certificate-item:hover img {
-            transform: scale(1.05);
-        }
-        
-        .certificate-item-content {
-            padding: 1.5rem;
-        }
-        
-        .certificate-item h3 {
-            color: var(--accent);
-            margin-bottom: 0.5rem;
-            font-size: 1.2rem;
-        }
-        
-        .certificate-item p {
-            color: var(--ash-300);
-            margin-bottom: 1rem;
-            font-size: 0.9rem;
-        }
-        
-        .certificate-item a {
-            color: var(--accent);
-            text-decoration: none;
-            font-weight: 600;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-        
-        .certificate-item a:hover {
-            text-decoration: underline;
-        }
-        
-        /* Skills Section */
-        .skills {
-            background: var(--ash-800);
-        }
-        
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-        }
-        
-        .skill-item {
-            background: rgba(40, 40, 40, 0.7);
-            padding: 2rem;
-            border-radius: 10px;
-            border: 1px solid var(--ash-700);
-            transition: var(--transition);
-            transform: translateY(50px);
-            opacity: 0;
-        }
-        
-        .skill-item.active {
-            transform: translateY(0);
-            opacity: 1;
-        }
-        
-        .skill-item:hover {
-            transform: translateY(-10px);
-            border-color: var(--accent);
-        }
-        
-        .skill-item h3 {
-            color: var(--accent);
-            margin-bottom: 1rem;
-            font-size: 1.3rem;
-        }
-        
-        .skill-item p {
-            color: var(--ash-300);
-            line-height: 1.8;
-        }
-        
-        /* Contact Section */
-        .contact {
-            background: var(--ash-900);
-            text-align: center;
-        }
-        
-        .contact p {
-            font-size: 1.2rem;
-            margin-bottom: 1rem;
-            color: var(--ash-200);
-            transform: translateY(20px);
-            opacity: 0;
-            transition: opacity 0.8s ease, transform 0.8s ease;
-        }
-        
-        .contact p.active {
-            transform: translateY(0);
-            opacity: 1;
-        }
-        
-        .contact a {
-            color: var(--accent);
-            text-decoration: none;
-            transition: var(--transition);
-        }
-        
-        .contact a:hover {
-            text-decoration: underline;
-        }
-        
-        /* Footer */
-        footer {
-            background: var(--ash-900);
-            text-align: center;
-            padding: 2rem;
-            border-top: 1px solid var(--ash-700);
-        }
-        
-        footer p {
-            color: var(--ash-400);
-            font-size: 1rem;
-            animation: fadeIn 1s ease-out;
-        }
-        
-        /* Animations */
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-        
-        @keyframes float {
-            0% {
-                transform: translateY(0px);
-            }
-            50% {
-                transform: translateY(-20px);
-            }
-            100% {
-                transform: translateY(0px);
-            }
-        }
-        
-        @keyframes scaleIn {
-            from {
-                transform: scale(0.8);
-                opacity: 0;
-            }
-            to {
-                transform: scale(1);
-                opacity: 1;
-            }
-        }
-        
-        /* Responsive */
-        @media (max-width: 992px) {
-            .hero {
-                flex-direction: column;
-                text-align: center;
-            }
-            
-            .social-icons {
-                justify-content: center;
-            }
-            
-            nav ul {
-                gap: 1rem;
-            }
-            
-            .name-container {
-                height: 60px;
-                margin: 0 auto 1rem;
-            }
-            
-            .name-text {
-                font-size: 2rem;
-                left: 50%;
-                transform: translate(-50%, 20px);
-            }
-            
-            .name-text.active {
-                transform: translate(-50%, 0);
-            }
-        }
-        
-        @media (max-width: 768px) {
-            header {
-                flex-direction: column;
-                gap: 1rem;
-            }
-            
-            nav ul {
-                flex-wrap: wrap;
-                justify-content: center;
-            }
-            
-            .section-title {
-                font-size: 2rem;
-            }
-            
-            .hero-text h1 {
-                font-size: 2.5rem;
-            }
-            
-            .hero-image img {
-                width: 250px;
-                height: 250px;
-            }
-            
-            section {
-                padding: 5rem 7%;
-            }
-        }
-        
-        @media (max-width: 480px) {
-            .work-grid,
-            .certificates-grid,
-            .skills-grid {
-                grid-template-columns: 1fr;
-            }
-            
-            .section-title {
-                font-size: 1.8rem;
-            }
-            
-            .hero-text h1 {
-                font-size: 2rem;
-            }
-            
-            .social-icons a {
-                width: 40px;
-                height: 40px;
-                font-size: 1.2rem;
-            }
-            
-            .download-btn {
-                padding: 0.6rem 1.5rem;
-                font-size: 0.9rem;
-                margin-top: 1rem;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Sujan Khadka, Electrical and Electronics Engineer working in broadcasting, wireless communication and machine learning.">
+<title>Sujan Khadka | Electronics Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+Devanagari:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef3ef;--panel:#fff;--ink:#10241d;--mute:#4d625a;--line:#c5d5cc;--signal:#0b7568;--copper:#a96f14}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0a2119;--panel:#103026;--ink:#eef6f0;--mute:#a7c0b5;--line:#23503f;--signal:#53c8b6;--copper:#e0ad4c}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{background:var(--bg);color:var(--ink);font:400 clamp(1rem,.95rem + .25vw,1.125rem)/1.65 "IBM Plex Sans",system-ui,sans-serif}
+h1,h2,h3,.logo{font-family:"Chakra Petch","Noto Sans Devanagari",system-ui,sans-serif;line-height:1.2}
+a{color:var(--signal)}
+:focus-visible{outline:3px solid var(--copper);outline-offset:3px}
+img{display:block;max-width:100%}
+.wrap{width:min(72rem,100% - 2.5rem);margin-inline:auto}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--copper)}
+nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;padding-block:.8rem;gap:.5rem}
+.logo{font-size:1.35rem;color:var(--ink);text-decoration:none}
+nav ul{display:flex;gap:1.5rem;list-style:none}
+nav li a{color:var(--ink);text-decoration:none;border-bottom:2px solid transparent}
+nav li a:hover{border-color:var(--signal)}
+button{font:500 1rem "IBM Plex Sans",system-ui,sans-serif;cursor:pointer;background:none;color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:.35rem .9rem}
+#hamburger{display:none}
+.hero{display:grid;grid-template-columns:1.6fr 1fr;align-items:center;gap:2rem;padding-block:clamp(2rem,6vw,5rem) 2rem}
+h1{display:grid;font-size:clamp(2rem,1rem + 4vw,4rem)}
+h1 span{grid-area:1/1;opacity:0;visibility:hidden;transition:.5s}
+h1 span.on{opacity:1;visibility:visible}
+.role{color:var(--signal);font-size:1.3em;font-weight:600;margin-block:.75rem}
+.hero p{max-width:36rem}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
+.btn{padding:.65rem 1.2rem;border:1px solid var(--signal);border-radius:4px;text-decoration:none;font-weight:600}
+.btn.main{background:var(--signal);color:var(--bg)}
+.photo{width:min(100%,20rem);aspect-ratio:1;object-fit:cover;justify-self:center;border-radius:12px;border:2px solid var(--copper);outline:1px solid var(--copper);outline-offset:8px}
+.scope{background:#04140f;border:1px solid var(--line);border-radius:10px;padding:.75rem}
+canvas{display:block;width:100%;height:clamp(7rem,18vw,11rem);background-image:linear-gradient(#53c8b622 1px,transparent 1px),linear-gradient(90deg,#53c8b622 1px,transparent 1px);background-size:2rem 2rem}
+.scope div{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.75rem}
+.scope button{color:#eef6f0;border-color:#2c604d}
+.scope button[aria-pressed=true]{background:#53c8b6;color:#04140f}
+section{padding-block:clamp(2.5rem,6vw,4.5rem)}
+h2{font-size:clamp(1.6rem,1.2rem + 1.6vw,2.4rem);margin-bottom:1.5rem}
+.prose{max-width:46rem}
+.prose p+p{margin-top:1rem}
+.trace{list-style:none;border-left:3px solid var(--copper);margin-left:.5rem}
+.trace li{position:relative;padding:0 0 2rem 1.75rem}
+.trace li::before{content:"";position:absolute;left:-11px;top:.25rem;width:19px;height:19px;border-radius:50%;background:var(--bg);border:5px solid var(--copper)}
+.trace li:last-child{padding-bottom:0}
+.mute,.card p,.trace p{color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1.25rem}
+.card{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.card:hover{border-color:var(--signal)}
+.card img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.card div{padding:1.25rem;display:grid;gap:.5rem}
+h3{font-size:1.15rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;margin:.75rem 0 1.75rem}
+.chips li{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--copper);border-radius:3px;padding:.25rem .7rem}
+footer{border-top:2px solid var(--copper);padding-block:1.5rem;color:var(--mute)}
+@media (max-width:820px){
+#hamburger{display:block}
+nav ul{display:none;width:100%;flex-direction:column;gap:.75rem;padding-block:.5rem}
+nav ul.open{display:flex}
+.hero{grid-template-columns:1fr}
+.photo{order:-1;width:12rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}h1 span{transition:none}}
+#progress{position:absolute;left:0;bottom:-2px;width:100%;height:3px;background:var(--signal);transform-origin:0 0;transform:scaleX(0)}
+nav li a.here{border-color:var(--copper);color:var(--signal)}
+.hero{position:relative;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.6;background:radial-gradient(circle,var(--signal) 1.5px,transparent 2.5px) 0 0/26px 26px;-webkit-mask:radial-gradient(16rem at var(--px,75%) var(--py,40%),#000,transparent);mask:radial-gradient(16rem at var(--px,75%) var(--py,40%),#000,transparent)}
+.js .rv{opacity:0;translate:0 28px;transition:opacity .6s,translate .6s cubic-bezier(.2,.8,.2,1),transform .15s,border-color .2s}
+.js .rv.in{opacity:1;translate:none}
+h2::after{content:"";display:block;width:0;height:3px;background:var(--copper);transition:width .8s .2s}
+h2.in::after{width:4rem}
+.card{position:relative}
+.card[hidden]{display:none}
+.card::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(14rem at var(--mx) var(--my),#53c8b633,transparent)}
+.card:hover::after{opacity:1}
+.card img{transition:scale .5s}
+.card:hover img{scale:1.05}
+.trace{position:relative}
+.trace::after{content:"";position:absolute;left:-3px;top:0;width:3px;height:var(--fill,0);background:var(--signal)}
+.trace li::before{z-index:1;transition:.3s}
+.trace li.live::before{border-color:var(--signal);box-shadow:0 0 12px var(--signal)}
+.chips li:hover{transform:translateY(-3px);border-color:var(--signal)}
+.btn{transition:transform .2s}.btn:hover{transform:translateY(-3px)}
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.25rem}
+.filters button[aria-pressed=true]{background:var(--signal);color:var(--bg)}
+.scope label{display:flex;align-items:center;gap:.5rem;color:#eef6f0}
+.scope input{accent-color:#53c8b6}
+#top{float:right}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;translate:none;transition:none}h2::after{transition:none}}
+</style>
 </head>
 <body>
-    <header>
-        <div class="logo">SUJAN KHADKA</div>
-        <nav>
-            <ul>
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#academics">Academics</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#certificates">Certificates</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </nav>
-    </header>
-    
-    <section id="home" class="hero">
-        <div class="hero-text">
-            <h1>Welcome to My Portfolio</h1>
-            <div class="name-container">
-                <div class="name-text active" id="name-en">I'm Sujan Khadka</div>
-                <div class="name-text" id="name-np">मेरो नाम सुजन खड्का हो।</div>
-                <div class="name-text" id="name-sk">मम नाम सुजन खड्कः अस्ति।</div>
-            </div>
-            <p>Electrical and Electronics Engineer</p>
-            <div class="social-icons">
-                <a href="https://www.linkedin.com/in/sujan-khadka-65910b1a4/"><i class="fab fa-linkedin-in"></i></a>
-                <a href="https://github.com/khadka-7"><i class="fab fa-github"></i></a>
-                <a href="images/Academic_Resume.pdf" download="Sujan_Khadka_Resume.pdf" class="download-btn">
-                    <i class="fas fa-download"></i> Download Resume
-                </a>
-            </div>
-        </div>
-        <div class="hero-image">
-            <img src="images/sujan.jpg" alt="Sujan Khadka">
-        </div>
-    </section>
+<header>
+  <div id="progress"></div>
+  <nav class="wrap" aria-label="Main">
+    <a class="logo" href="#home">Sujan Khadka</a>
+    <button id="hamburger" aria-expanded="false" aria-controls="menu">Menu</button>
+    <ul id="menu">
+      <li><a href="#about">About</a></li>
+      <li><a href="#journey">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#certificates">Certificates</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
 
-    <section id="about" class="about">
-        <h2 class="section-title">About Me</h2>
-        <p>With heartfelt enthusiasm fueled by a passion for leveraging technology to solve complex problems and propel advancements in various industries, I am Sujan Khadka, an Electrical and Electronics Engineering Graduate from Kathmandu University. I am currently working as a <b>Broadcast Assistant Engineer in Dish Media Network Limited</b>, a reputed and leading broadcasting company in Nepal.</p>
-        <p>I have a keen interest in wireless communication and have been grabbing possible knowledge in machine learning through online courses. My interests lie in exploring innovative realms of wireless communication, antenna design, and machine learning. With a sincere desire to learn, I aspire to contribute to the field through dedicated research and development, drawing on my solid academic foundation and practical industry experience.</p>
-        <p><b>Winter 2022 (1 Month) – Ultranet Communication Pvt. Ltd. Internship, Network and Fiber Support Engineer</b><br>
-        • CCTV networking, Network Video Recorder<br>
-        • Fiber-To-The-Home, ONT, OLT</p>
-    </section>
-    
-    <section id="academics" class="academics">
-        <h2 class="section-title">My Academics</h2>
-        <div class="academics-grid">
-            <div class="academics-item">
-                <h3><b>Bachelor's Degree in Electrical and Electronics Engineering</b></h3>
-                <p>Fall 2018 – 2023 – Kathmandu University-School of Engineering, Dhulikhel, Nepal.</p>
-            </div>
-        </div>
-    </section>
+<main class="wrap">
+  <div class="hero" id="home">
+    <div>
+      <h1>
+        <span class="on">I’m Sujan Khadka</span>
+        <span lang="ne">मेरो नाम सुजन खड्का हो।</span>
+        <span lang="sa">मम नाम सुजन खड्कः अस्ति।</span>
+      </h1>
+      <div class="role">Electrical and Electronics Engineer</div>
+      <p>I work in broadcast engineering and explore wireless communication, antenna design and machine learning.</p>
+      <div class="actions">
+        <a class="btn main" href="images/Academic_Resume.pdf" download="Sujan_Khadka_Resume.pdf">Download resume</a>
+        <a class="btn" href="https://github.com/khadka-7">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/sujan-khadka-65910b1a4/">LinkedIn</a>
+      </div>
+    </div>
+    <img class="photo" src="images/sujan.jpg" alt="Sujan Khadka">
+  </div>
 
-    <section id="projects" class="work">
-        <h2 class="section-title">My Work</h2>
-        <div class="work-grid">
-            <div class="work-item">
-                <img src="images/CNN.png" alt="Facial Expression Recognition">
-                <div class="work-item-content">
-                    <h3>Facial Expression Recognition using Convolutional Neural Network</h3>
-                    <p>A basic model to predict emotion category for input facial images.</p>
-                    <a href="https://github.com/khadka-7/Emotion_Recognition_CNN">
-                        <i class="fab fa-github"></i> View on GitHub
-                    </a>
-                </div>
-            </div>
-            
-            <div class="work-item">
-                <img src="images/SSDV.JPG" alt="SSDV Protocol">
-                <div class="work-item-content">
-                    <h3>Image Transfer using Slow Scan Digital Video (SSDV) Protocol</h3>
-                    <p>Designed and build a Slow Scan Digital Video (SSDV) based system to transfer images from Low Earth Orbit (LEO) using nanosatellites to Earth's ground station.</p>
-                </div>
-            </div>
-            
-            <div class="work-item">
-                <img src="images/PI.png" alt="IoT System">
-                <div class="work-item-content">
-                    <h3>IOT based Home Appliances Monitoring and Management System</h3>
-                    <p>Designed a fully functioning IOT-based Home Appliances Monitoring and Management System with Raspberry Pi and electronic components.</p>
-                </div>
-            </div>
-            
-            <div class="work-item">
-                <img src="images/intercom.jpg" alt="Intercommunication System">
-                <div class="work-item-content">
-                    <h3>Intercommunication System – Second Year Academic Project</h3>
-                    <p>Designed five nodes with central control Intercommunication System to facilitate voice communication between the nodes.</p>
-                </div>
-            </div>
-            
-            <div class="work-item">
-                <img src="images/car-anim.gif" alt="Object Detection">
-                <div class="work-item-content">
-                    <h3>Object Detection - CAR</h3>
-                    <p>The notebook contains 67 cells with a mix of markdown and code cells. The code is referenced from Coursera tutorial and modified for car as object detection.</p>
-                </div>
-            </div>
-            
-            <div class="work-item">
-                <img src="images/antenna.jfif" alt="Helical Antenna">
-                <div class="work-item-content">
-                    <h3>Helical Antenna Design for Ground Station</h3>
-                    <p>Design and construct an efficient antenna system for receiving data transmissions from the SANOSAT-1 satellite.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-    
-    <section id="certificates" class="certificates">
-        <h2 class="section-title">Certificates</h2>
-        <div class="certificates-grid">
-            <div class="certificate-item">
-                <img src="https://s3.amazonaws.com/coursera_assets/meta_images/generated/CERTIFICATE_LANDING_PAGE/CERTIFICATE_LANDING_PAGE~53FLUP2G65EU/CERTIFICATE_LANDING_PAGE~53FLUP2G65EU.jpeg" alt="IoT Certificate">
-                <div class="certificate-item-content">
-                    <h3>IoT (Internet of Things) Wireless & Cloud Computing Emerging Technologies</h3>
-                    <p>Yonsei University (Coursera)/ 2024</p>
-                    <a href="https://www.coursera.org/account/accomplishments/verify/53FLUP2G65EU?utm_source=link&utm_medium=certificate&utm_content=cert_image&utm_campaign=sharing_cta&utm_product=course">
-                        <i class="fas fa-external-link-alt"></i> View Certificate
-                    </a>
-                </div>
-            </div>
-            
-            <div class="certificate-item">
-                <img src="https://s3.amazonaws.com/coursera_assets/meta_images/generated/CERTIFICATE_LANDING_PAGE/CERTIFICATE_LANDING_PAGE~U64R7YEBPSW9/CERTIFICATE_LANDING_PAGE~U64R7YEBPSW9.jpeg" alt="5G Certificate">
-                <div class="certificate-item-content">
-                    <h3>5G for everyone</h3>
-                    <p>Qualcomm Academy/2024 (Coursera)</p>
-                    <a href="https://coursera.org/share/e60538b8643c8e2357bf97c1cbb4b14a">
-                        <i class="fas fa-external-link-alt"></i> View Certificate
-                    </a>
-                </div>
-            </div>
-            
-            <div class="certificate-item">
-                <img src="https://s3.amazonaws.com/coursera_assets/meta_images/generated/CERTIFICATE_LANDING_PAGE/CERTIFICATE_LANDING_PAGE~3ZHTSBWJ6798/CERTIFICATE_LANDING_PAGE~3ZHTSBWJ6798.jpeg" alt="Linux Certificate">
-                <div class="certificate-item-content">
-                    <h3>Linux System Programming and Introduction to Buildroot</h3>
-                    <p>University of Colorado Boulder (Coursera)</p>
-                    <a href="https://coursera.org/share/68980184a0a549c18fcf7297f213ea1e">
-                        <i class="fas fa-external-link-alt"></i> View Certificate
-                    </a>
-                </div>
-            </div>
-            
-            <div class="certificate-item">
-                <img src="https://s3.amazonaws.com/coursera_assets/meta_images/generated/CERTIFICATE_LANDING_PAGE/CERTIFICATE_LANDING_PAGE~TGGEYLQF8LQF/CERTIFICATE_LANDING_PAGE~TGGEYLQF8LQF.jpeg" alt="Neural Networks Certificate">
-                <div class="certificate-item-content">
-                    <h3>Neural Networks and Deep Learning</h3>
-                    <p>DeepLearning.AI(Coursera)</p>
-                    <a href="https://coursera.org/share/d1da0dd05021b7ff5a4ea91717a1b8a5">
-                        <i class="fas fa-external-link-alt"></i> View Certificate
-                    </a>
-                </div>
-            </div>
-            
-            <div class="certificate-item">
-                <img src="https://s3.amazonaws.com/coursera_assets/meta_images/generated/CERTIFICATE_LANDING_PAGE/CERTIFICATE_LANDING_PAGE~HPDNHHH5GVC8/CERTIFICATE_LANDING_PAGE~HPDNHHH5GVC8.jpeg" alt="Generative AI Certificate">
-                <div class="certificate-item-content">
-                    <h3>Generative AI with Large Language Models</h3>
-                    <p>DeepLearning.AI(Coursera)</p>
-                    <a href="https://coursera.org/share/1c017b5cfc4e0ac853a8a0f853a8d3b5">
-                        <i class="fas fa-external-link-alt"></i> View Certificate
-                    </a>
-                </div>
-            </div>
-            
-            <div class="certificate-item">
-                <img src="https://s3.amazonaws.com/coursera_assets/meta_images/generated/CERTIFICATE_LANDING_PAGE/CERTIFICATE_LANDING_PAGE~DWJGR7Q7UHJT/CERTIFICATE_LANDING_PAGE~DWJGR7Q7UHJT.jpeg" alt="TensorFlow Certificate">
-                <div class="certificate-item-content">
-                    <h3>Introduction to TensorFlow for Artificial Intelligence</h3>
-                    <p>DeepLearning.AI(Coursera)</p>
-                    <a href="https://coursera.org/share/4c32e6e30252d9d4dab68d27a6abb89c">
-                        <i class="fas fa-external-link-alt"></i> View Certificate
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-    
-    <section id="skills" class="skills">
-        <h2 class="section-title">My Skills</h2>
-        <div class="skills-grid">
-            <div class="skill-item">
-                <h3>Electronics & Simulation</h3>
-                <p>
-                    PCB design (Eagle - KiCAD) / LT - Spice / Opti system / GNU Radio / Cisco - Packet tracer / Remote Support Tools / Proteus/Multisim / Raspberry Pi / MATLAB/Simulink / Wireshark / IoTs/Arduino / NS3 Simulator / Broadcasting / Networking / Digital (and analogue) theory
-                </p>
-            </div>
-            
-            <div class="skill-item">
-                <h3>Programming</h3>
-                <p>
-                    Neural Networks / C/C++/Python/Embedded C / Linux (OS)
-                </p>
-            </div>
-            
-            <div class="skill-item">
-                <h3>Presentation & Writing</h3>
-                <p>
-                    Public-Speaking / Microsoft Azure, Microsoft 365 / Presentation Techniques and Teamwork / Academic and Technical Writing
-                </p>
-            </div>
-        </div>
-    </section>
-    
-    <section id="contact" class="contact">
-        <h2 class="section-title">Contact</h2>
-        <p class="active"><i class="fas fa-envelope"></i> Email: <a href="mailto:sujan12112@gmail.com">sujan12112@gmail.com</a></p>
-        <p class="active"><i class="fas fa-phone"></i> Phone: +977 9840738860</p>
-        <p class="active"><i class="fab fa-linkedin"></i> LinkedIn: <a href="https://www.linkedin.com/in/sujan-khadka-65910b1a4">linkedin.com/in/sujan-khadka</a></p>
-        <p class="active"><i class="fab fa-github"></i> GitHub: <a href="https://github.com/khadka-7">github.com/khadka-7</a></p>
-    </section>
-    
-    <footer>
-        <p>&copy; 2024 SUJAN KHADKA. All rights reserved.</p>
-    </footer>
-    
-    <script>
-        // Name rotation in different languages
-        const nameTexts = document.querySelectorAll('.name-text');
-        let currentIndex = 0;
-        
-        function rotateName() {
-            // Hide all names
-            nameTexts.forEach(text => text.classList.remove('active'));
-            
-            // Show next name
-            nameTexts[currentIndex].classList.add('active');
-            
-            // Update index for next rotation
-            currentIndex = (currentIndex + 1) % nameTexts.length;
-        }
-        
-        // Initial call and set interval
-        rotateName();
-        setInterval(rotateName, 4000);
-        
-        // Intersection Observer for section animations
-        const observerOptions = {
-            threshold: 0.1
-        };
-        
-        const sectionObserver = new IntersectionObserver((entries, observer) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('active');
-                    
-                    // Special handling for grid items
-                    if (entry.target.id === 'academics') {
-                        const academicsItems = document.querySelectorAll('.academics-item');
-                        academicsItems.forEach((item, index) => {
-                            setTimeout(() => {
-                                item.classList.add('active');
-                            }, index * 200);
-                        });
-                    }
-                    
-                    if (entry.target.id === 'projects') {
-                        const workItems = document.querySelectorAll('.work-item');
-                        workItems.forEach((item, index) => {
-                            setTimeout(() => {
-                                item.classList.add('active');
-                            }, index * 200);
-                        });
-                    }
-                    
-                    if (entry.target.id === 'certificates') {
-                        const certificateItems = document.querySelectorAll('.certificate-item');
-                        certificateItems.forEach((item, index) => {
-                            setTimeout(() => {
-                                item.classList.add('active');
-                            }, index * 200);
-                        });
-                    }
-                    
-                    if (entry.target.id === 'skills') {
-                        const skillItems = document.querySelectorAll('.skill-item');
-                        skillItems.forEach((item, index) => {
-                            setTimeout(() => {
-                                item.classList.add('active');
-                            }, index * 200);
-                        });
-                    }
-                    
-                    if (entry.target.id === 'contact') {
-                        const contactItems = document.querySelectorAll('.contact p');
-                        contactItems.forEach((item, index) => {
-                            setTimeout(() => {
-                                item.classList.add('active');
-                            }, index * 200);
-                        });
-                    }
-                    
-                    // Unobserve after animation
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, observerOptions);
-        
-        // Observe all sections
-        document.querySelectorAll('section').forEach(section => {
-            sectionObserver.observe(section);
-        });
-        
-        // Smooth scrolling for anchor links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                
-                document.querySelector(this.getAttribute('href')).scrollIntoView({
-                    behavior: 'smooth'
-                });
-            });
-        });
-        
-        // Header scroll effect
-        window.addEventListener('scroll', function() {
-            const header = document.querySelector('header');
-            if (window.scrollY > 100) {
-                header.style.background = 'rgba(20, 20, 20, 0.95)';
-                header.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.3)';
-            } else {
-                header.style.background = 'rgba(30, 30, 30, 0.9)';
-                header.style.boxShadow = '0 2px 15px rgba(0, 0, 0, 0.3)';
-            }
-        });
-    </script>
+  <div class="scope">
+    <canvas id="wave" role="img" aria-label="Animated oscilloscope waveform"></canvas>
+    <div>
+      <button data-w="am" aria-pressed="true">AM signal</button>
+      <button data-w="sine" aria-pressed="false">Sine wave</button>
+      <button data-w="square" aria-pressed="false">Square wave</button>
+      <label>Frequency <input id="freq" type="range" min="0.4" max="2.5" step="0.1" value="1"></label>
+      <label>Amplitude <input id="amp" type="range" min="0.2" max="1.2" step="0.1" value="1"></label>
+    </div>
+  </div>
+
+  <section id="about">
+    <h2>About me</h2>
+    <div class="prose">
+      <p>With heartfelt enthusiasm fueled by a passion for using technology to solve complex problems and advance industries, I am an Electrical and Electronics Engineering graduate from Kathmandu University.</p>
+      <p>I have a keen interest in wireless communication and have been building my knowledge of machine learning through online courses. I aspire to contribute through dedicated research and development, drawing on my academic foundation and industry experience.</p>
+    </div>
+  </section>
+
+  <section id="journey">
+    <h2>Experience and education</h2>
+    <ol class="trace">
+      <li><h3>Broadcast Assistant Engineer</h3><p>Dish Media Network Limited, a leading broadcasting company in Nepal. Current role.</p></li>
+      <li><h3>Network and Fiber Support Engineer, intern</h3><p>Ultranet Communication Pvt. Ltd., winter 2022 (1 month). CCTV networking, Network Video Recorder, Fiber-To-The-Home, ONT and OLT.</p></li>
+      <li><h3>Bachelor’s in Electrical and Electronics Engineering</h3><p>Kathmandu University, School of Engineering, Dhulikhel. Fall 2018 to 2023.</p></li>
+    </ol>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="filters">
+      <button data-f="all" aria-pressed="true">All</button>
+      <button data-f="ml" aria-pressed="false">Machine learning</button>
+      <button data-f="rf" aria-pressed="false">Wireless and RF</button>
+      <button data-f="hw" aria-pressed="false">Electronics and IoT</button>
+    </div>
+    <div class="grid" id="project-list"></div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <div id="skill-list"></div>
+  </section>
+
+  <section id="certificates">
+    <h2>Certificates</h2>
+    <div class="grid" id="cert-list"></div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>Email: <a href="mailto:sujan12112@gmail.com">sujan12112@gmail.com</a> <button id="copy">Copy</button></p>
+    <p>Phone: <a href="tel:+9779840738860">+977 9840738860</a></p>
+    <p>LinkedIn: <a href="https://www.linkedin.com/in/sujan-khadka-65910b1a4/">Sujan Khadka</a></p>
+    <p>GitHub: <a href="https://github.com/khadka-7">khadka-7</a></p>
+  </section>
+</main>
+
+<footer><div class="wrap">© <span id="year"></span> Sujan Khadka. All rights reserved. <a id="top" href="#home">Back to top</a></div></footer>
+
+<script>
+const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
+
+// Edit these lists to add projects, skills or certificates
+const projects = [
+  ['CNN.png', 'Facial expression recognition with a CNN', 'A basic model that predicts the emotion category of face images.', 'https://github.com/khadka-7/Emotion_Recognition_CNN'],
+  ['SSDV.JPG', 'Image transfer over SSDV', 'Designed and built a Slow Scan Digital Video system to send images from nanosatellites in Low Earth Orbit to a ground station.'],
+  ['antenna.jfif', 'Helical antenna for a ground station', 'Design and construction of an antenna system to receive data from the SANOSAT-1 satellite.'],
+  ['PI.png', 'IoT home appliance management', 'A working system to monitor and manage home appliances with a Raspberry Pi and electronic components.'],
+  ['intercom.jpg', 'Intercommunication system', 'Second-year project: five nodes with central control for voice communication between them.'],
+  ['car-anim.gif', 'Car object detection', 'A detection notebook adapted from a Coursera tutorial to detect cars.']
+];
+const skills = {
+  'Electronics and simulation': 'PCB design (Eagle, KiCad)|LTspice|OptiSystem|GNU Radio|Cisco Packet Tracer|Proteus|Multisim|MATLAB/Simulink|Wireshark|NS-3|Raspberry Pi|Arduino|IoT|Remote support tools|Broadcasting|Networking|Analogue and digital theory',
+  'Programming': 'C|C++|Embedded C|Python|Neural networks|Linux',
+  'Presentation and writing': 'Public speaking|Presentation techniques|Teamwork|Academic and technical writing|Microsoft Azure|Microsoft 365'
+};
+const share = 'https://coursera.org/share/';
+const certs = [
+  ['53FLUP2G65EU', 'IoT Wireless & Cloud Computing Emerging Technologies', 'Yonsei University, 2024', 'https://www.coursera.org/account/accomplishments/verify/53FLUP2G65EU'],
+  ['U64R7YEBPSW9', '5G for Everyone', 'Qualcomm Academy, 2024', share + 'e60538b8643c8e2357bf97c1cbb4b14a'],
+  ['3ZHTSBWJ6798', 'Linux System Programming and Introduction to Buildroot', 'University of Colorado Boulder', share + '68980184a0a549c18fcf7297f213ea1e'],
+  ['TGGEYLQF8LQF', 'Neural Networks and Deep Learning', 'DeepLearning.AI', share + 'd1da0dd05021b7ff5a4ea91717a1b8a5'],
+  ['HPDNHHH5GVC8', 'Generative AI with Large Language Models', 'DeepLearning.AI', share + '1c017b5cfc4e0ac853a8a0f853a8d3b5'],
+  ['DWJGR7Q7UHJT', 'Introduction to TensorFlow for Artificial Intelligence', 'DeepLearning.AI', share + '4c32e6e30252d9d4dab68d27a6abb89c']
+];
+
+const card = (src, title, text, url, label) => `<article class="card">
+  <img src="${src}" alt="${title}" loading="lazy">
+  <div><h3>${title}</h3><p>${text}</p>${url ? `<a href="${url}">${label}</a>` : ''}</div></article>`;
+
+$('#project-list').innerHTML = projects.map(([img, t, d, u]) => card('images/' + img, t, d, u, 'View on GitHub')).join('');
+const certImg = 'https://s3.amazonaws.com/coursera_assets/meta_images/generated/CERTIFICATE_LANDING_PAGE/CERTIFICATE_LANDING_PAGE~';
+$('#cert-list').innerHTML = certs.map(([id, t, d, u]) => card(`${certImg}${id}/CERTIFICATE_LANDING_PAGE~${id}.jpeg`, t, d, u, 'View certificate')).join('');
+$('#skill-list').innerHTML = Object.entries(skills).map(([g, s]) => `<h3>${g}</h3><ul class="chips"><li>${s.split('|').join('</li><li>')}</li></ul>`).join('');
+$('#year').textContent = new Date().getFullYear();
+
+// Mobile menu
+const burger = $('#hamburger'), menu = $('#menu');
+const setMenu = open => {
+  menu.classList.toggle('open', open);
+  burger.setAttribute('aria-expanded', open);
+  burger.textContent = open ? 'Close' : 'Menu';
+};
+burger.onclick = () => setMenu(!menu.classList.contains('open'));
+menu.onclick = e => { if (e.target.closest('a')) setMenu(false); };
+
+// Name in English, Nepali and Sanskrit
+const names = $$('h1 span');
+let n = 0;
+setInterval(() => {
+  names[n].classList.remove('on');
+  n = (n + 1) % names.length;
+  names[n].classList.add('on');
+}, 4000);
+
+// Oscilloscope
+const canvas = $('#wave'), ctx = canvas.getContext('2d');
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const waves = {
+  am: u => (1 + .6 * Math.sin(u * .35)) * Math.sin(u * 3) / 1.6,
+  sine: u => Math.sin(u),
+  square: u => Math.sign(Math.sin(u))
+};
+let mode = 'am', t = 0, freq = 1, amp = 1;
+function draw() {
+  const w = canvas.clientWidth, h = canvas.clientHeight, r = devicePixelRatio || 1;
+  if (canvas.width !== Math.round(w * r) || canvas.height !== Math.round(h * r)) {
+    canvas.width = Math.round(w * r);
+    canvas.height = Math.round(h * r);
+  }
+  ctx.setTransform(r, 0, 0, r, 0, 0);
+  ctx.clearRect(0, 0, w, h);
+  ctx.beginPath();
+  for (let x = 0; x <= w; x++) ctx.lineTo(x, h / 2 - waves[mode](x / 30 * freq - t) * h * .4 * amp);
+  ctx.strokeStyle = '#6ff0d8';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+}
+function run() { t += .04; draw(); requestAnimationFrame(run); }
+$$('[data-w]').forEach(b => b.onclick = () => {
+  mode = b.dataset.w;
+  $$('[data-w]').forEach(o => o.setAttribute('aria-pressed', o === b));
+  draw();
+});
+if (still) { draw(); addEventListener('resize', draw); } else run();
+
+$('#freq').oninput = e => { freq = +e.target.value; draw(); };
+$('#amp').oninput = e => { amp = +e.target.value; draw(); };
+
+// Reveal on scroll
+document.documentElement.classList.add('js');
+const seen = new IntersectionObserver(es => es.filter(e => e.isIntersecting).forEach((e, i) => {
+  const el = e.target;
+  el.style.transitionDelay = Math.min(i, 8) * 70 + 'ms';
+  el.classList.add('in');
+  setTimeout(() => el.style.transitionDelay = '', 1500);
+  seen.unobserve(el);
+}), { threshold: .1 });
+$$('h2, .card, .trace li, .chips li, .prose p').forEach(el => { el.classList.add('rv'); seen.observe(el); });
+
+// Progress bar, active menu link and energised timeline
+const trace = $('.trace'), links = $$('#menu a');
+function onScroll() {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  $('#progress').style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+  const fill = Math.max(0, Math.min(trace.offsetHeight, innerHeight * .65 - trace.getBoundingClientRect().top));
+  trace.style.setProperty('--fill', fill + 'px');
+  trace.querySelectorAll('li').forEach(li => li.classList.toggle('live', li.offsetTop < fill));
+  let current = '';
+  links.forEach(a => { if ($(a.hash).getBoundingClientRect().top < innerHeight * .4) current = a.hash; });
+  if (max - scrollY < 4) current = '#contact';
+  links.forEach(a => a.classList.toggle('here', a.hash === current));
+}
+addEventListener('scroll', onScroll, { passive: true });
+addEventListener('resize', onScroll);
+onScroll();
+
+// Pointer glow and card tilt (mouse only)
+if (matchMedia('(pointer: fine)').matches && !still) {
+  const hero = $('.hero');
+  hero.onpointermove = e => {
+    const r = hero.getBoundingClientRect();
+    hero.style.setProperty('--px', e.clientX - r.left + 'px');
+    hero.style.setProperty('--py', e.clientY - r.top + 'px');
+  };
+  $$('.card').forEach(c => {
+    c.onpointermove = e => {
+      const r = c.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      c.style.setProperty('--mx', x + 'px');
+      c.style.setProperty('--my', y + 'px');
+      c.style.transform = `perspective(800px) rotateX(${(.5 - y / r.height) * 5}deg) rotateY(${(x / r.width - .5) * 5}deg)`;
+    };
+    c.onpointerleave = () => c.style.transform = '';
+  });
+}
+
+// Project filters (same order as the projects list)
+const items = $$('#project-list .card');
+items.forEach((c, i) => {
+  c.dataset.kind = ['ml', 'rf', 'rf', 'hw', 'hw', 'ml'][i];
+  c.style.viewTransitionName = 'p' + i;
+});
+$$('[data-f]').forEach(b => b.onclick = () => {
+  const apply = () => {
+    items.forEach(c => { c.hidden = b.dataset.f !== 'all' && c.dataset.kind !== b.dataset.f; c.classList.add('in'); });
+    $$('[data-f]').forEach(o => o.setAttribute('aria-pressed', o === b));
+    onScroll();
+  };
+  document.startViewTransition && !still ? document.startViewTransition(apply) : apply();
+});
+
+$('#copy').onclick = async e => {
+  const b = e.target;
+  try { await navigator.clipboard.writeText('sujan12112@gmail.com'); b.textContent = 'Copied'; }
+  catch { b.textContent = 'Copy failed'; }
+  setTimeout(() => b.textContent = 'Copy', 2000);
+};
+</script>
 </body>
 </html>
